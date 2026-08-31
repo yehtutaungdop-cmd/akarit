@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKARIT — Event Planning &amp; Digital Media Production</title>
+<meta name="description" content="AKARIT is an event planning and digital media production agency. We craft cinematic film, photography and unforgettable live experiences.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --bg-2: #0d1428;
+    --bg-3: #111a33;
+    --text: #ffffff;
+    --muted: #9aa7c4;
+    --cyan: #7ee6ff;
+    --cyan-soft: #a8efff;
+    --coral: #ff5c6c;
+    --coral-hover: #ff7a86;
+    --line: rgba(255,255,255,.09);
+    --radius: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .nav-links, .btn, .eyebrow, .stat-num, .work-tag {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  .container {
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,15,30,.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 74px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  .logo img { height: 40px; width: auto; border-radius: 8px; }
+  .logo span em { font-style: normal; color: var(--cyan); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .4px;
+    color: var(--muted);
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    display: inline-block;
+    background: var(--coral);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    letter-spacing: .4px;
+    transition: background .25s ease, transform .25s ease;
+  }
+  .nav-cta:hover { background: var(--coral-hover); transform: translateY(-1px); }
+  .nav-toggle {
+    display: none;
+    background: none; border: none; color: #fff;
+    font-size: 26px; cursor: pointer;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 0 90px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('Hero.png') center 30% / cover no-repeat;
+    filter: brightness(.55) saturate(1.1);
+    z-index: 0;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10,15,30,.55) 0%, rgba(10,15,30,.88) 78%, var(--bg) 100%);
+    z-index: 1;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 60%; height: 90%;
+    background: radial-gradient(circle, rgba(126,230,255,.14), transparent 62%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero .container { position: relative; z-index: 2; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(126,230,255,.08);
+    border: 1px solid rgba(126,230,255,.22);
+    padding: 9px 16px;
+    border-radius: 999px;
+    margin-bottom: 28px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 6.4vw, 86px);
+    line-height: 1.03;
+    letter-spacing: -2px;
+    font-weight: 700;
+    max-width: 900px;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(92deg, var(--cyan) 0%, var(--coral) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p.lead {
+    margin: 26px 0 38px;
+    max-width: 560px;
+    color: var(--muted);
+    font-size: clamp(16px, 1.4vw, 19px);
+  }
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 17px 34px;
+    border-radius: 999px;
+    letter-spacing: .3px;
+    transition: all .25s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--coral);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(255,92,108,.35);
+  }
+  .btn-primary:hover { background: var(--coral-hover); transform: translateY(-2px); }
+  .btn-ghost {
+    background: rgba(255,255,255,.05);
+    color: #fff;
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    margin-top: 74px;
+    padding-top: 34px;
+    border-top: 1px solid var(--line);
+  }
+  .stat-num {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: -.5px;
+  }
+  .stat-label { font-size: 13px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 110px 0; position: relative; }
+  .section-head { max-width: 640px; margin-bottom: 60px; }
+  .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .section-tag {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-tag::before { content: "//"; color: var(--cyan); }
+  .section-head h2 {
+    font-size: clamp(32px, 4vw, 50px);
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    font-weight: 700;
+  }
+  .section-head p { color: var(--muted); margin-top: 18px; font-size: 17px; }
+
+  /* ---------- SERVICES ---------- */
+  .services {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  .service-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    transition: all .3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 85% 0%, rgba(126,230,255,.1), transparent 55%);
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .service-card:hover { transform: translateY(-6px); border-color: rgba(126,230,255,.35); }
+  .service-card:hover::after { opacity: 1; }
+  .service-num {
+    position: absolute;
+    top: 18px; right: 22px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(126,230,255,.35);
+    letter-spacing: 1px;
+    z-index: 1;
+  }
+  .service-icon {
+    width: 50px; height: 50px;
+    border-radius: 14px;
+    background: rgba(126,230,255,.1);
+    border: 1px solid rgba(126,230,255,.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .service-icon svg { width: 24px; height: 24px; stroke: var(--cyan); fill: none; stroke-width: 1.8; }
+  .service-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; position: relative; z-index: 1; }
+  .service-card p { color: var(--muted); font-size: 14px; position: relative; z-index: 1; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 70px;
+    align-items: center;
+  }
+  .about-media { position: relative; }
+  .about-media img {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: 0 40px 80px rgba(0,0,0,.5);
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -26px; right: -26px;
+    background: var(--coral);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 26px 30px;
+    box-shadow: 0 20px 50px rgba(255,92,108,.35);
+    text-align: center;
+  }
+  .about-badge .num { font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 700; line-height: 1; }
+  .about-badge .lbl { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; opacity: .9; }
+  .about-list { margin-top: 30px; display: grid; gap: 14px; }
+  .about-list li {
+    list-style: none;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .about-list li svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 3px; stroke: var(--cyan); fill: none; stroke-width: 2; }
+  .about-list li strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- WORK ---------- */
+  .work { background: var(--bg-2); }
+  .work-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 46px;
+  }
+  .work-filter-btn {
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all .25s ease;
+  }
+  .work-filter-btn:hover { border-color: rgba(126,230,255,.4); color: var(--text); }
+  .work-filter-btn.active {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(255,92,108,.3);
+  }
+  .work-count { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 34px; }
+  .work-count b { color: var(--cyan); font-weight: 700; }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .work-item {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+    background: var(--bg-3);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .work-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+    filter: saturate(1.05);
+  }
+  .work-item:hover img { transform: scale(1.06); }
+  .work-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 35%, rgba(10,15,30,.92) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 26px;
+  }
+  .work-overlay h3 { font-size: 20px; font-weight: 600; }
+  .work-overlay p { color: var(--cyan); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; font-weight: 600; }
+  .work-item.hidden { display: none; }
+  .work-more { text-align: center; margin-top: 44px; }
+
+  /* ---------- MILESTONES ---------- */
+  .milestones {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+  .timeline { position: relative; max-width: 1020px; margin: 0 auto; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, rgba(126,230,255,.45), rgba(255,92,108,.45));
+  }
+  .milestone {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 44px;
+  }
+  .m-dot {
+    position: absolute;
+    left: 50%; top: 8px;
+    width: 16px; height: 16px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--cyan);
+    box-shadow: 0 0 16px rgba(126,230,255,.6);
+    z-index: 1;
+  }
+  .m-year {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: transparent;
+    background: linear-gradient(92deg, var(--cyan), var(--coral));
+    -webkit-background-clip: text;
+    background-clip: text;
+    line-height: 1;
+  }
+  .m-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .m-card:hover { border-color: rgba(126,230,255,.35); transform: translateY(-3px); }
+  .m-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .m-card p { color: var(--muted); font-size: 14px; }
+  .milestone:nth-child(odd) .m-year { grid-column: 1; grid-row: 1; text-align: right; padding-right: 54px; align-self: start; }
+  .milestone:nth-child(odd) .m-card { grid-column: 2; grid-row: 1; padding-left: 54px; }
+  .milestone:nth-child(even) .m-year { grid-column: 2; grid-row: 1; text-align: left; padding-left: 54px; align-self: start; }
+  .milestone:nth-child(even) .m-card { grid-column: 1; grid-row: 1; padding-right: 54px; }
+
+  /* ---------- CLIENTS ---------- */
+  .clients { background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%); }
+  .client-logo-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+  .client-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    color: var(--muted);
+    transition: all .25s ease;
+  }
+  .client-chip svg { width: 16px; height: 16px; stroke: var(--cyan); fill: none; stroke-width: 2; }
+  .client-chip:hover { border-color: rgba(126,230,255,.4); color: var(--text); transform: translateY(-2px); }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 120%, rgba(255,92,108,.16), transparent 60%),
+      radial-gradient(circle at 50% -20%, rgba(126,230,255,.14), transparent 55%),
+      var(--bg);
+    border-top: 1px solid var(--line);
+  }
+  .cta h2 { font-size: clamp(34px, 4.4vw, 58px); letter-spacing: -1.5px; max-width: 760px; margin: 0 auto 20px; }
+  .cta h2 .grad {
+    background: linear-gradient(92deg, var(--cyan) 0%, var(--coral) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .cta p { color: var(--muted); max-width: 520px; margin: 0 auto 38px; font-size: 17px; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 940px;
+    margin: 0 auto;
+  }
+  .contact-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px 26px;
+    text-align: left;
+    transition: all .3s ease;
+    display: block;
+    color: inherit;
+  }
+  .contact-card:hover { border-color: rgba(126,230,255,.4); transform: translateY(-5px); }
+  .contact-icon {
+    width: 50px; height: 50px;
+    border-radius: 14px;
+    background: rgba(126,230,255,.1);
+    border: 1px solid rgba(126,230,255,.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .contact-icon svg { width: 24px; height: 24px; stroke: var(--cyan); fill: none; stroke-width: 1.8; }
+  .contact-card .clabel {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .contact-card .cval {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    word-break: break-word;
+    line-height: 1.5;
+  }
+  .contact-card:hover .cval { color: var(--cyan-soft); }
+
+  /* ---------- FOOTER ---------- */
+  footer { border-top: 1px solid var(--line); padding: 46px 0; }
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .foot .copy { color: var(--muted); font-size: 14px; }
+  .foot .copy a { color: var(--cyan); }
+  .foot-social { display: flex; gap: 14px; }
+  .foot-social a {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    transition: all .25s ease;
+  }
+  .foot-social a:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+  .foot-social svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+  /* ---------- REVEAL ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1100px) {
+    .service-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .service-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 60px; }
+    .work-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+    .timeline::before { left: 16px; }
+    .milestone { grid-template-columns: 1fr; margin-bottom: 34px; }
+    .milestone:nth-child(odd) .m-year,
+    .milestone:nth-child(even) .m-year {
+      grid-column: 1; grid-row: 1;
+      text-align: left; padding: 0 0 10px 46px;
+    }
+    .milestone:nth-child(odd) .m-card,
+    .milestone:nth-child(even) .m-card {
+      grid-column: 1; grid-row: 2;
+      padding: 0 0 0 46px;
+    }
+    .m-dot { left: 16px; }
+    section { padding: 80px 0; }
+  }
+  @media (max-width: 600px) {
+    .service-grid { grid-template-columns: 1fr; }
+    .work-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+    .hero { padding: 120px 0 70px; }
+  }
+
+  /* mobile menu */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 74px 0 0 0;
+    background: var(--bg-2);
+    z-index: 99;
+    padding: 30px;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: var(--muted); }
+  .mobile-menu a:hover { color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo">
+      <img src="Logo.png" alt="AKARIT logo">
+      <span>AKA<em>RIT</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">Studio</a>
+      <a href="#work">Work</a>
+      <a href="#milestones">Milestones</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Start a Project</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services</a>
+  <a href="#about">Studio</a>
+  <a href="#work">Work</a>
+  <a href="#milestones">Milestones</a>
+  <a href="#clients">Clients</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <span class="eyebrow">Event Planning &amp; Digital Media Production</span>
+    <h1>We craft <span class="grad">cinematic stories</span> and unforgettable events.</h1>
+    <p class="lead">
+      AKARIT blends film-grade production, event design and digital media
+      to bring bold visions to life — shot with precision, delivered with impact.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Start a Project</a>
+      <a href="#work" class="btn btn-ghost">View Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">250+</div><div class="stat-label">Events Delivered</div></div>
+      <div><div class="stat-num">180+</div><div class="stat-label">Media Projects</div></div>
+      <div><div class="stat-num">12</div><div class="stat-label">Years of Craft</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Our Services</span>
+      <h2>The best quality and service of media production.</h2>
+      <p>From brand commercials to live shows — everything you need to look, sound and perform at your best.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+        </div>
+        <h3>Company Profile</h3>
+        <p>Cinematic company profile films that present your business with authority and polish.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+        </div>
+        <h3>Product TVC</h3>
+        <p>High-impact product commercials that showcase features, quality and brand value.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M10 9l6 3-6 3z" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>Commercial TVC</h3>
+        <p>Broadcast-ready TV commercials produced to national standards and air on any platform.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <h3>Event</h3>
+        <p>End-to-end event planning and production — from concept to unforgettable execution.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">05</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 6l9-3 9 3v12l-9 3-9-3z"/><path d="M3 6l9 3 9-3M12 9v12"/></svg>
+        </div>
+        <h3>Documentary</h3>
+        <p>Documentaries that tell real stories with depth, heart and cinematic craftsmanship.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">06</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+        </div>
+        <h3>MTV</h3>
+        <p>Music videos that capture the energy of the song and amplify the artist's image.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">07</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9l7 3-7 3z" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>Film</h3>
+        <p>Short films and feature productions scripted, shot and graded with a director's vision.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">08</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </div>
+        <h3>Program</h3>
+        <p>Studio and field programs — talk shows, segments and series ready for broadcast.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">09</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 12l3-4 4 5 5-8 8 9v2H2z"/><path d="M2 20h20"/></svg>
+        </div>
+        <h3>Digital Media Live Stream</h3>
+        <p>Multi-camera live streaming and broadcast for audiences anywhere in the world.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">10</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 19l7-7-3-3-4 4H6l-3 3 3 3z"/><circle cx="18" cy="5" r="3"/></svg>
+        </div>
+        <h3>Logo &amp; Graphic Design</h3>
+        <p>Logos, branding and graphic design that give your business a distinct identity.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">11</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v2H3v6h6v-6H7v-2a5 5 0 0 1 10 0v2h-2v6h6v-6h-2v-2a7 7 0 0 0-7-7z"/></svg>
+        </div>
+        <h3>Show</h3>
+        <p>Concerts, showcases and live entertainment produced end-to-end on stage.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">12</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M5 8h14M5 11h14"/></svg>
+        </div>
+        <h3>LED Display Rent</h3>
+        <p>High-brightness LED screens and displays for stages, events and advertising.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">13</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18h12"/><path d="M6 9a3 3 0 0 1-3 3v3M18 9a3 3 0 0 0 3 3v3"/><path d="M6 21V15M18 21V15"/></svg>
+        </div>
+        <h3>Digital Printing</h3>
+        <p>High-quality digital printing for banners, backdrops, signs and event materials.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">14</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        </div>
+        <h3>Other Services</h3>
+        <p>Need something else? If it can be produced, planned or created — we do it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-media reveal">
+      <img src="Hero.png" alt="AKARIT on set — director of photography behind the camera">
+      <div class="about-badge">
+        <div class="num">12+</div>
+        <div class="lbl">Years in Production</div>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <span class="section-tag">The Studio</span>
+      <h2>Every frame. Every detail. Every moment counts.</h2>
+      <p style="color:var(--muted);margin-top:18px;font-size:17px;">
+        We are directors, producers and storytellers who obsess over the craft
+        behind the camera and the experience in front of the audience. On set,
+        we shoot with cinematic discipline — framing every shot on the rule of
+        thirds, sculpting light with rim-lit precision.
+      </p>
+      <ul class="about-list">
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+          <div><strong>Director-Led Approach</strong> — every project is led by an experienced creative director and DP.</div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+          <div><strong>Cinematic Equipment</strong> — Zeiss cine lenses, professional lighting and 4K/8K capture.</div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+          <div><strong>End-to-End Delivery</strong> — planning, production, post and live staging under one team.</div>
+        </li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="margin-top:36px;">Work With Us</a>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-tag">Our Portfolio</span>
+      <h2>Every project we've brought to life</h2>
+      <p>TV commercials, live events, films and brand content — all shot and produced in-house.</p>
+    </div>
+    <div class="work-filters" id="workFilters">
+      <button class="work-filter-btn active" data-filter="all">All Projects</button>
+      <button class="work-filter-btn" data-filter="tvc">TVC &amp; Commercials</button>
+      <button class="work-filter-btn" data-filter="events">Events &amp; Live</button>
+      <button class="work-filter-btn" data-filter="film">Film &amp; Series</button>
+      <button class="work-filter-btn" data-filter="content">Brand Content</button>
+    </div>
+    <div class="work-count">Showing <b id="workCount">0</b> projects</div>
+    <div class="work-grid" id="workGrid">
+
+      <div class="work-item reveal" data-category="tvc">
+        <img src="Productions%20%26%20Events/Tiger%20beer%20TVC.png" alt="Tiger Beer TVC" loading="lazy">
+        <div class="work-overlay"><div><h3>Tiger Beer</h3><p>TVC &amp; Commercial</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="tvc">
+        <img src="Productions%20%26%20Events/CARA%20Myanmar%20TVC.png" alt="CARA Myanmar TVC" loading="lazy">
+        <div class="work-overlay"><div><h3>CARA Myanmar</h3><p>TVC &amp; Commercial</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="tvc">
+        <img src="Productions%20%26%20Events/DOARU%20Foundation%20TVC.png" alt="DOARU Foundation TVC" loading="lazy">
+        <div class="work-overlay"><div><h3>DOARU Foundation</h3><p>TVC &amp; Commercial</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="tvc">
+        <img src="Productions%20%26%20Events/JUMBO%20VAPE%20Myanmar%20TVC.png" alt="JUMBO VAPE Myanmar TVC" loading="lazy">
+        <div class="work-overlay"><div><h3>JUMBO VAPE</h3><p>TVC &amp; Commercial</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="tvc">
+        <img src="Productions%20%26%20Events/Curse%20of%20Rebrith%20T-shirt%20Brand%20TVC.png" alt="Curse of Rebirth T-shirt Brand TVC" loading="lazy">
+        <div class="work-overlay"><div><h3>Curse of Rebirth</h3><p>Brand TVC</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="tvc">
+        <img src="Productions%20%26%20Events/Grab%20App%20TVC.jpg" alt="Grab App TVC" loading="lazy">
+        <div class="work-overlay"><div><h3>Grab App</h3><p>TVC &amp; Commercial</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="tvc">
+        <img src="Productions%20%26%20Events/Animation%20Commercial.jpg" alt="Animation Commercial" loading="lazy">
+        <div class="work-overlay"><div><h3>Animation Commercial</h3><p>TVC &amp; Commercial</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="tvc">
+        <img src="Productions%20%26%20Events/City%20School%20Yangon%20%28Commercial%20TVC%29.jpg" alt="City School Yangon Commercial TVC" loading="lazy">
+        <div class="work-overlay"><div><h3>City School Yangon</h3><p>Commercial TVC</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="tvc">
+        <img src="Productions%20%26%20Events/Commercial%20TVC%20%28Be%20the%20One%29.jpg" alt="Be the One Commercial TVC" loading="lazy">
+        <div class="work-overlay"><div><h3>Be the One</h3><p>Commercial TVC</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="tvc">
+        <img src="Productions%20%26%20Events/Kings%20Yangon%20Internationl%20School%20%28Commercial%20TVC%29.jpg" alt="Kings Yangon International School Commercial TVC" loading="lazy">
+        <div class="work-overlay"><div><h3>Kings Yangon Int'l School</h3><p>Commercial TVC</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="tvc">
+        <img src="Productions%20%26%20Events/ThanLwin%20Private%20School%20%28Commercial%20TVC%29.jpg" alt="ThanLwin Private School Commercial TVC" loading="lazy">
+        <div class="work-overlay"><div><h3>ThanLwin Private School</h3><p>Commercial TVC</p></div></div>
+      </div>
+
+      <div class="work-item reveal" data-category="events">
+        <img src="Productions%20%26%20Events/Asian%20Institute%20Excellence%20College%20Graduation%20Ceremony%202024-2025.png" alt="Asian Institute Excellence College Graduation Ceremony 2024-2025" loading="lazy">
+        <div class="work-overlay"><div><h3>AIE Graduation 2024–25</h3><p>Event Production</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="events">
+        <img src="Productions%20%26%20Events/Graduation%20Event%20Organizer.jpg" alt="Graduation Event Organizer" loading="lazy">
+        <div class="work-overlay"><div><h3>Graduation Event</h3><p>Event Planning</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="events">
+        <img src="Productions%20%26%20Events/Kings%20Yangon%20International%20School%20Year%20End%20Celebration%20Event.png" alt="Kings Yangon International School Year End Celebration" loading="lazy">
+        <div class="work-overlay"><div><h3>Kings Yangon Year-End Gala</h3><p>Event Production</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="events">
+        <img src="Productions%20%26%20Events/National%20Theatre%20%28Yangon%29%20National%20University%20of%20Arts%20%20and%20Culture%20%28Yangon%29%20Artistic%20Talents%20Show.png" alt="National Theatre Artistic Talents Show" loading="lazy">
+        <div class="work-overlay"><div><h3>National Theatre Talent Show</h3><p>Live Production</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="events">
+        <img src="Productions%20%26%20Events/Yangon%20Night%20Show.png" alt="Yangon Night Show" loading="lazy">
+        <div class="work-overlay"><div><h3>Yangon Night Show</h3><p>Live Concert</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="events">
+        <img src="Productions%20%26%20Events/FORTHING%20Car%20Show%20Room%20Talk%20Show.png" alt="FORTHING Car Showroom Talk Show" loading="lazy">
+        <div class="work-overlay"><div><h3>FORTHING Talk Show</h3><p>Event Production</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="events">
+        <img src="Productions%20%26%20Events/Event%20Planning%20%26%20Video%20Production%20%28The%20Central%29.jpg" alt="The Central Event Planning and Video Production" loading="lazy">
+        <div class="work-overlay"><div><h3>The Central</h3><p>Event &amp; Video</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="events">
+        <img src="Productions%20%26%20Events/LiveShow%20LED%20%26%20Lighting.jpg" alt="LiveShow LED and Lighting" loading="lazy">
+        <div class="work-overlay"><div><h3>LiveShow LED &amp; Lighting</h3><p>Staging</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="events">
+        <img src="Productions%20%26%20Events/Live%20Stream%20Service.jpg" alt="Live Stream Service" loading="lazy">
+        <div class="work-overlay"><div><h3>Live Stream Service</h3><p>Broadcast</p></div></div>
+      </div>
+
+      <div class="work-item reveal" data-category="film">
+        <img src="Productions%20%26%20Events/The%20exit%20movie%20series.png" alt="The Exit Movie Series" loading="lazy">
+        <div class="work-overlay"><div><h3>The Exit</h3><p>Movie Series</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="film">
+        <img src="Productions%20%26%20Events/The%20exit%20movie%20series%20theme%20song.png" alt="The Exit Movie Series Theme Song" loading="lazy">
+        <div class="work-overlay"><div><h3>The Exit Theme Song</h3><p>Music Video</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="film">
+        <img src="Productions%20%26%20Events/National%20University%20of%20Arts%20and%20Culture%20%28Yangon%29%20Diploma%20Film%20Project.png" alt="National University of Arts and Culture Diploma Film" loading="lazy">
+        <div class="work-overlay"><div><h3>NUAC Diploma Film</h3><p>Film Project</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="film">
+        <img src="Productions%20%26%20Events/The%20CLOCK%20Short%20Video%20Content.png" alt="The CLOCK Short Video" loading="lazy">
+        <div class="work-overlay"><div><h3>The CLOCK</h3><p>Short Film</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="film">
+        <img src="Productions%20%26%20Events/%E1%80%9E%E1%80%85%E1%80%BA%E1%80%9E%E1%80%AC%E1%80%B8%E1%80%91%E1%80%B2%E1%80%80%20%E1%80%A1%E1%80%9E%E1%80%80%E1%80%BA%E1%80%9D%E1%80%AD%E1%80%8A%E1%80%AC%E1%80%89%E1%80%BA.png" alt="Documentary film" loading="lazy">
+        <div class="work-overlay"><div><h3>Inside the Wood</h3><p>Documentary</p></div></div>
+      </div>
+
+      <div class="work-item reveal" data-category="content">
+        <img src="Productions%20%26%20Events/H.Y.Z.A%20Commercial%20Video%20Content.png" alt="H.Y.Z.A Commercial Video" loading="lazy">
+        <div class="work-overlay"><div><h3>H.Y.Z.A</h3><p>Brand Content</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="content">
+        <img src="Productions%20%26%20Events/Mi%20Mata%20Medical%20Equipment%20Video%20Content.png" alt="Mi Mata Medical Equipment Video" loading="lazy">
+        <div class="work-overlay"><div><h3>Mi Mata Medical</h3><p>Brand Content</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="content">
+        <img src="Productions%20%26%20Events/NEW%20WORLD%20Real%20Estate%20Video%20Content.png" alt="NEW WORLD Real Estate Video" loading="lazy">
+        <div class="work-overlay"><div><h3>NEW WORLD Real Estate</h3><p>Brand Content</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="content">
+        <img src="Productions%20%26%20Events/FMIDecaux%20Project%202025.png" alt="FMI Decaux Project 2025" loading="lazy">
+        <div class="work-overlay"><div><h3>FMI Decaux 2025</h3><p>OOH Campaign</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="content">
+        <img src="Productions%20%26%20Events/Hotel%20New%20World%20Bagan%20%282017-2024%29.png" alt="Hotel New World Bagan 2017-2024" loading="lazy">
+        <div class="work-overlay"><div><h3>Hotel New World Bagan</h3><p>Brand Content</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="content">
+        <img src="Productions%20%26%20Events/KIYOI%20Myanmar%20Products%20Photo.png" alt="KIYOI Myanmar Products Photography" loading="lazy">
+        <div class="work-overlay"><div><h3>KIYOI Myanmar</h3><p>Product Photography</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="content">
+        <img src="Productions%20%26%20Events/Vandals%20Esports.png" alt="Vandals Esports" loading="lazy">
+        <div class="work-overlay"><div><h3>Vandals Esports</h3><p>Brand Content</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="content">
+        <img src="Productions%20%26%20Events/YUFC%20Youth%20Jersey.png" alt="YUFC Youth Jersey" loading="lazy">
+        <div class="work-overlay"><div><h3>YUFC Youth Jersey</h3><p>Brand Content</p></div></div>
+      </div>
+      <div class="work-item reveal" data-category="content">
+        <img src="Productions%20%26%20Events/Company%20Profile.jpg" alt="Company Profile" loading="lazy">
+        <div class="work-overlay"><div><h3>Company Profile</h3><p>Brand Content</p></div></div>
+      </div>
+
+    </div>
+    <div class="work-more">
+      <a href="#contact" class="btn btn-ghost">Want a project like this? Let's talk</a>
+    </div>
+  </div>
+</section>
+
+<section class="milestones" id="milestones">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-tag">Our Journey</span>
+      <h2>Milestones &amp; achievements</h2>
+      <p>Twelve years of crafting, shooting and staging — the moments that shaped AKARIT.</p>
+    </div>
+    <div class="timeline">
+      <div class="milestone reveal">
+        <div class="m-dot"></div>
+        <div class="m-year">2014</div>
+        <div class="m-card">
+          <h3>The Beginning</h3>
+          <p>AKARIT is founded with a single camera, a small crew and a big ambition — to tell Myanmar's stories cinematically.</p>
+        </div>
+      </div>
+      <div class="milestone reveal">
+        <div class="m-dot"></div>
+        <div class="m-year">2016</div>
+        <div class="m-card">
+          <h3>First Brand TVCs</h3>
+          <p>Produced our first national brand commercials, bringing studio-grade filmmaking to the local advertising market.</p>
+        </div>
+      </div>
+      <div class="milestone reveal">
+        <div class="m-dot"></div>
+        <div class="m-year">2018</div>
+        <div class="m-card">
+          <h3>Event Production Scales Up</h3>
+          <p>Expanded into full-scale event planning and staging — graduations, shows and live experiences for schools and institutions.</p>
+        </div>
+      </div>
+      <div class="milestone reveal">
+        <div class="m-dot"></div>
+        <div class="m-year">2020</div>
+        <div class="m-card">
+          <h3>"The Exit" Movie Series</h3>
+          <p>Produced an original movie series and its theme song — a milestone in narrative film production under our own banner.</p>
+        </div>
+      </div>
+      <div class="milestone reveal">
+        <div class="m-dot"></div>
+        <div class="m-year">2022</div>
+        <div class="m-card">
+          <h3>Cinematic Upgrade</h3>
+          <p>Adopted Zeiss cine lenses and 4K/8K capture, standardizing a cinematic look across every project.</p>
+        </div>
+      </div>
+      <div class="milestone reveal">
+        <div class="m-dot"></div>
+        <div class="m-year">2023</div>
+        <div class="m-card">
+          <h3>100+ Projects Delivered</h3>
+          <p>Crossed 100 events and media productions delivered for schools, foundations, brands and institutions.</p>
+        </div>
+      </div>
+      <div class="milestone reveal">
+        <div class="m-dot"></div>
+        <div class="m-year">2024</div>
+        <div class="m-card">
+          <h3>National Theatre Showcase</h3>
+          <p>Staged the Artistic Talents Show at the National Theatre (Yangon) in partnership with the National University of Arts and Culture.</p>
+        </div>
+      </div>
+      <div class="milestone reveal">
+        <div class="m-dot"></div>
+        <div class="m-year">2025</div>
+        <div class="m-card">
+          <h3>Live, LED &amp; Streaming</h3>
+          <p>Launched live streaming, LED staging and multi-camera broadcast services — partnering with FMI Decaux and more.</p>
+        </div>
+      </div>
+      <div class="milestone reveal">
+        <div class="m-dot"></div>
+        <div class="m-year">2026</div>
+        <div class="m-card">
+          <h3>250+ Events, 180+ Media Projects</h3>
+          <p>Twelve years of craft and counting — from a single camera to a full production house.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients" id="clients">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="section-tag">Our Clients</span>
+      <h2>Trusted by leading brands</h2>
+      <p>We've partnered with schools, brands and institutions across Myanmar and beyond.</p>
+    </div>
+    <div class="client-logo-row">
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>Ocean Supercentre</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>Citymart</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>D'Family for Family</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>Jumbo Vape</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>Grab</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>ITurn Engineering Group</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>Bluemoon</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>MCDC</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>Myanmar National League</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>MPT</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>Ananda</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>City School Yangon</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>Kings Yangon Int'l School</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>ThanLwin Private School</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>Tiger Beer</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>CARA Myanmar</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>DOARU Foundation</span>
+      <span class="client-chip"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.6.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.6-.8z"/></svg>Hotel New World Bagan</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container">
+    <span class="section-tag" style="justify-content:center;">Get In Touch</span>
+    <h2>Have a story to tell? <span class="grad">Let's make it cinematic.</span></h2>
+    <p>Call, email or follow our work — we're ready for your next project.</p>
+    <div class="contact-grid">
+      <a class="contact-card reveal" href="tel:+959772419299">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.9 2z"/></svg>
+        </div>
+        <div class="clabel">Phone</div>
+        <div class="cval">0977 2419 299<br>0967 6213 446</div>
+      </a>
+      <a class="contact-card reveal" href="mailto:yehtutaung.dop@gmail.com">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        </div>
+        <div class="clabel">Mail</div>
+        <div class="cval">yehtutaung.dop@gmail.com</div>
+      </a>
+      <a class="contact-card reveal" href="https://www.youtube.com/@yehtutaungmediaartcreator3308" target="_blank" rel="noopener">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12s0-3.5-.5-5.2c-.3-1-1.1-1.8-2.1-2C17.8 4.3 12 4.3 12 4.3s-5.8 0-7.4.5c-1 .3-1.8 1-2.1 2C2 8.5 2 12 2 12s0 3.5.5 5.2c.3 1 1.1 1.8 2.1 2 1.6.5 7.4.5 7.4.5s5.8 0 7.4-.5c1-.3 1.8-1 2.1-2 .5-1.7.5-5.2.5-5.2z"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="clabel">YouTube</div>
+        <div class="cval">@yehtutaungmediaartcreator3308</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <div class="copy">© 2026 <a href="#top">AKARIT</a> — Event Planning &amp; Digital Media Production</div>
+    <div class="foot-social">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.youtube.com/@yehtutaungmediaartcreator3308" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 12s0-3.5-.5-5.2c-.3-1-1.1-1.8-2.1-2C17.8 4.3 12 4.3 12 4.3s-5.8 0-7.4.5c-1 .3-1.8 1-2.1 2C2 8.5 2 12 2 12s0 3.5.5 5.2c.3 1 1.1 1.8 2.1 2 1.6.5 7.4.5 7.4.5s5.8 0 7.4-.5c1-.3 1.8-1 2.1-2 .5-1.7.5-5.2.5-5.2z"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></a>
+      <a href="#" aria-label="Vimeo"><svg viewBox="0 0 24 24"><path d="M22 7.5c-.1 2-1.5 4.7-4.2 8.2-2.8 3.6-5.2 5.4-7.1 5.4-1.2 0-2.2-1.1-3-3.3L6 12.5c-.6-2.2-1.2-3.3-1.8-3.3-.1 0-.6.3-1.4.9L2 9.3c.9-.8 1.8-1.6 2.6-2.5 1.2-1.1 2.1-1.7 2.7-1.8 1.4-.1 2.3.8 2.7 2.9.4 2.2.7 3.6 1 4.2.6 1.2 1.2 1.9 1.9 1.9.5 0 1.3-.8 2.3-2.5 1-1.6 1.6-2.9 1.6-3.7 0-1.3-.8-2-2.4-2-1.4 0-2.8.3-4.3 1.1C10.4 4.2 12.5 3 15.4 3c2.6 0 3.9 1.4 3.9 4.2.2 1.6-.3 3.4-.9 5z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', function () {
+    menu.classList.toggle('open');
+  });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { menu.classList.remove('open'); });
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  var filters = document.querySelectorAll('.work-filter-btn');
+  var items = document.querySelectorAll('#workGrid .work-item');
+  var countEl = document.getElementById('workCount');
+  function applyFilter(cat) {
+    var visible = 0;
+    items.forEach(function (it) {
+      var show = cat === 'all' || it.dataset.category === cat;
+      it.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    countEl.textContent = visible;
+  }
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filters.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      applyFilter(btn.dataset.filter);
+    });
+  });
+  applyFilter('all');
+</script>
+</body>
+</html>
